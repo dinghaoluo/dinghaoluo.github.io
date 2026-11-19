@@ -974,11 +974,11 @@ body.photos-page {
     .photos-intro p,
     .photo-section__note-text { color: #9b928a; }
     .photo-section__note h2 { color: #d4a88f; }
-    @media (max-width: 960px), (orientation: portrait) {
-      .photo-section__note {
-        border-bottom-color: rgba(#9b928a, 0.16);
-        background: rgba(#1c1917, 0.94);
-      }
+    .photo-section__index,
+    .photo-section__axis { color: #b8b0a6; }
+    .photo-section__note {
+      border-bottom-color: rgba(#9b928a, 0.16);
+      background: rgba(#1c1917, 0.94);
     }
     .photo-frame { background: rgba(#2a2724, 0.5); box-shadow: none; }
     .photo-frame img { opacity: 0.9; }
