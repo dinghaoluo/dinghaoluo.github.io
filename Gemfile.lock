@@ -159,7 +159,6 @@ DEPENDENCIES
   jekyll-feed
   jekyll-gist
   jekyll-include-cache
-  jekyll-paginate
   jekyll-remote-theme
   jekyll-sass-converter (~> 2.0)
   jekyll-sitemap
