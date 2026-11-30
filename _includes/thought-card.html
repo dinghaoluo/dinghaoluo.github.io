@@ -1,6 +1,9 @@
-{% assign thought_slug = include.take.title | slugify %}
-{% if include.take.title_en and include.take.type != 'book' %}
-  {% assign thought_slug = include.take.title_en | slugify %}
+{% assign thought_slug = include.take.anchor %}
+{% if thought_slug == nil or thought_slug == '' %}
+  {% assign thought_slug = include.take.title | slugify %}
+  {% if include.take.title_en and include.take.type != 'book' %}
+    {% assign thought_slug = include.take.title_en | slugify %}
+  {% endif %}
 {% endif %}
 <div
   id="{{ thought_slug }}"
