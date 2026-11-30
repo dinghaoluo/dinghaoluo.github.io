@@ -260,11 +260,27 @@
       return query ? query.split(' ').filter(Boolean) : [];
     }
 
-    function cardText(card) {
-      if (card._cachedText !== undefined) return card._cachedText;
-      var el = card.querySelector('.thoughts-card__text');
-      card._cachedText = el ? normalise(el.textContent) : '';
-      return card._cachedText;
+    function cardSearchRecord(card) {
+      if (card._searchRecord) return card._searchRecord;
+
+      var title = normalise(card.getAttribute('data-title'));
+      var creator = normalise(card.getAttribute('data-author'));
+      var year = normalise(card.getAttribute('data-year'));
+      var type = normalise(card.getAttribute('data-type'));
+      var reaction = normalise(card.getAttribute('data-reaction'));
+      var textEl = card.querySelector('.thoughts-card__text');
+      var text = textEl ? normalise(textEl.textContent) : '';
+
+      card._searchRecord = {
+        title: title,
+        creator: creator,
+        year: year,
+        type: type,
+        reaction: reaction,
+        text: text,
+        haystack: [title, creator, year, type, reaction, text].join(' ')
+      };
+      return card._searchRecord;
     }
 
     function cardMatchesQuery(card, query) {
@@ -273,13 +289,7 @@
       var terms = queryTerms(query);
       if (!terms.length) return true;
 
-      var haystack = normalise([
-        card.getAttribute('data-title'),
-        card.getAttribute('data-author'),
-        card.getAttribute('data-year'),
-        card.getAttribute('data-type'),
-        card.getAttribute('data-reaction')
-      ].join(' ')) + ' ' + cardText(card);
+      var haystack = cardSearchRecord(card).haystack;
 
       return terms.every(function (term) {
         return haystack.indexOf(term) !== -1;
@@ -288,12 +298,13 @@
 
     function cardRelevance(card, query) {
       if (!query) return 0;
-      var title = normalise(card.getAttribute('data-title'));
-      var creator = normalise(card.getAttribute('data-author'));
-      var year = normalise(card.getAttribute('data-year'));
-      var type = normalise(card.getAttribute('data-type'));
-      var reaction = normalise(card.getAttribute('data-reaction'));
-      var text = cardText(card);
+      var record = cardSearchRecord(card);
+      var title = record.title;
+      var creator = record.creator;
+      var year = record.year;
+      var type = record.type;
+      var reaction = record.reaction;
+      var text = record.text;
       var score = 0;
 
       if (title === query) score = 100;
@@ -361,16 +372,6 @@
         }
       });
       card._hasHighlights = true;
-    }
-
-    function movePill(container, pillEl, btn) {
-      ListUtils.movePill(container, pillEl, btn);
-    }
-
-    function visibleCards() {
-      return cards.filter(function (card) {
-        return card.style.display !== 'none';
-      });
     }
 
     function reactionWeight(card) {
@@ -505,7 +506,7 @@
       });
       if (targetBtn) {
         targetBtn.classList.add('active');
-        movePill(strip, pill, targetBtn);
+        ListUtils.movePill(strip, pill, targetBtn);
       }
       if (searchInput) searchInput.value = '';
       matchedCards = computeMatched(filterValue, '');
@@ -537,6 +538,9 @@
 
     function handleHash() {
       return ListUtils.handleHash({
+        resolveTarget: function (el) {
+          return el.classList.contains('thoughts-card__alias') ? el.closest('.thoughts-card') : el;
+        },
         matches: function (el) { return el.classList.contains('thoughts-card'); },
         prepare: function (target) {
           var cardType = (target.getAttribute('data-type') || '').toLowerCase();
@@ -565,7 +569,7 @@
         switchFilter(initialFilter);
         applyFilter(initialFilter);
       } else if (active) {
-        movePill(strip, pill, active);
+        ListUtils.movePill(strip, pill, active);
         applyFilter(active.getAttribute('data-filter'));
       }
     }
@@ -579,7 +583,7 @@
         e.preventDefault();
         btns.forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
-        movePill(strip, pill, btn);
+        ListUtils.movePill(strip, pill, btn);
         applyFilter(btn.getAttribute('data-filter'));
       });
     });
@@ -684,7 +688,7 @@
 
     window.addEventListener('resize', function () {
       var activeBtn = strip.querySelector('.thoughts-filter-btn.active');
-      if (activeBtn) movePill(strip, pill, activeBtn);
+      if (activeBtn) ListUtils.movePill(strip, pill, activeBtn);
     });
   }
 

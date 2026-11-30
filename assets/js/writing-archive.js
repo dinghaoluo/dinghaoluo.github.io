@@ -24,7 +24,6 @@
     var nextBtns = Array.prototype.slice.call(document.querySelectorAll('.writing-pagination__next'));
     var searchTimer = null;
     var pageInputTimer = null;
-    var shuffled = false;
     var currentPage = 1;
 
     if (!buttons.length || !entries.length) return;
@@ -83,7 +82,6 @@
 
     function restoreDateOrder() {
       entries = ListUtils.restoreOrder(entries, archive, 'originalIndex');
-      shuffled = false;
     }
 
     function matchedEntries() {
@@ -152,9 +150,9 @@
       return result;
     }
 
-    function applyFilter(options) {
-      if (!options || !options.keepOrder) restoreDateOrder();
-      if (!options || !options.preservePage) currentPage = 1;
+    function applyFilter() {
+      restoreDateOrder();
+      currentPage = 1;
       render();
     }
 
@@ -211,7 +209,6 @@
         entries.forEach(function (entry) {
           archive.appendChild(entry);
         });
-        shuffled = true;
         currentPage = 1;
         render();
         scrollToFilter();
@@ -281,7 +278,7 @@
     });
 
     movePill(strip.querySelector('.writing-filter-btn.active'));
-    applyFilter({ keepOrder: shuffled });
+    applyFilter();
     updateSearchClear();
   }
 

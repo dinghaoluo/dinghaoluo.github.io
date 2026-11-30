@@ -45,16 +45,6 @@
     }
   }
 
-  function debounce(fn, ms) {
-    var timer = null;
-    return function () {
-      clearTimeout(timer);
-      var args = arguments;
-      var ctx = this;
-      timer = setTimeout(function () { fn.apply(ctx, args); }, ms);
-    };
-  }
-
   function totalPages(matchedCount, perPage) {
     return Math.max(1, Math.ceil(matchedCount / perPage));
   }
@@ -128,6 +118,7 @@
     if (!hash || hash.length < 2) return false;
     var targetId = decodeURIComponent(hash.slice(1));
     var target = document.getElementById(targetId);
+    if (target && opts.resolveTarget) target = opts.resolveTarget(target);
     if (!target || !opts.matches(target)) return false;
 
     if (opts.prepare) opts.prepare(target);
