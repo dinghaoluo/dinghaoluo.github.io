@@ -26,7 +26,7 @@ section_nav: true
 {% assign overview_region = site.data.photo_map_regions | where: "scope", "overview" | first %}
 {% assign local_regions = site.data.photo_map_regions | where: "scope", "local" %}
 
-<div id="photo-map-panel" class="photo-map-panel" aria-label="Regional maps for the photo atlas">
+<div id="photo-map-panel" class="photo-map-panel" role="region" aria-label="Regional maps for the photo atlas">
   <div class="photo-map-grid">
     {% if overview_region %}
       {% capture overview_title_id %}photo-map-svg-{{ overview_region.id }}-title{% endcapture %}
