@@ -363,16 +363,6 @@
       card._hasHighlights = true;
     }
 
-    function movePill(container, pillEl, btn) {
-      ListUtils.movePill(container, pillEl, btn);
-    }
-
-    function visibleCards() {
-      return cards.filter(function (card) {
-        return card.style.display !== 'none';
-      });
-    }
-
     function reactionWeight(card) {
       var reaction = (card.getAttribute('data-reaction') || '').toLowerCase();
 
@@ -505,7 +495,7 @@
       });
       if (targetBtn) {
         targetBtn.classList.add('active');
-        movePill(strip, pill, targetBtn);
+        ListUtils.movePill(strip, pill, targetBtn);
       }
       if (searchInput) searchInput.value = '';
       matchedCards = computeMatched(filterValue, '');
@@ -537,6 +527,9 @@
 
     function handleHash() {
       return ListUtils.handleHash({
+        resolveTarget: function (el) {
+          return el.classList.contains('thoughts-card__alias') ? el.closest('.thoughts-card') : el;
+        },
         matches: function (el) { return el.classList.contains('thoughts-card'); },
         prepare: function (target) {
           var cardType = (target.getAttribute('data-type') || '').toLowerCase();
@@ -565,7 +558,7 @@
         switchFilter(initialFilter);
         applyFilter(initialFilter);
       } else if (active) {
-        movePill(strip, pill, active);
+        ListUtils.movePill(strip, pill, active);
         applyFilter(active.getAttribute('data-filter'));
       }
     }
@@ -579,7 +572,7 @@
         e.preventDefault();
         btns.forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
-        movePill(strip, pill, btn);
+        ListUtils.movePill(strip, pill, btn);
         applyFilter(btn.getAttribute('data-filter'));
       });
     });
@@ -684,7 +677,7 @@
 
     window.addEventListener('resize', function () {
       var activeBtn = strip.querySelector('.thoughts-filter-btn.active');
-      if (activeBtn) movePill(strip, pill, activeBtn);
+      if (activeBtn) ListUtils.movePill(strip, pill, activeBtn);
     });
   }
 

@@ -45,16 +45,6 @@
     }
   }
 
-  function debounce(fn, ms) {
-    var timer = null;
-    return function () {
-      clearTimeout(timer);
-      var args = arguments;
-      var ctx = this;
-      timer = setTimeout(function () { fn.apply(ctx, args); }, ms);
-    };
-  }
-
   function totalPages(matchedCount, perPage) {
     return Math.max(1, Math.ceil(matchedCount / perPage));
   }
@@ -126,8 +116,14 @@
   function handleHash(opts) {
     var hash = window.location.hash;
     if (!hash || hash.length < 2) return false;
-    var targetId = decodeURIComponent(hash.slice(1));
+    var targetId;
+    try {
+      targetId = decodeURIComponent(hash.slice(1));
+    } catch (_) {
+      return false;
+    }
     var target = document.getElementById(targetId);
+    if (target && opts.resolveTarget) target = opts.resolveTarget(target);
     if (!target || !opts.matches(target)) return false;
 
     if (opts.prepare) opts.prepare(target);
@@ -162,7 +158,6 @@
     scrollToFilter: scrollToFilter,
     movePill: movePill,
     updateSearchClear: updateSearchClear,
-    debounce: debounce,
     totalPages: totalPages,
     updatePagination: updatePagination,
     handlePageInput: handlePageInput,

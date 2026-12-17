@@ -317,9 +317,16 @@
       attributes: true,
       attributeFilter: ['data-theme']
     });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-      render();
-    });
+    var colourScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (colourScheme.addEventListener) {
+      colourScheme.addEventListener('change', function () {
+        render();
+      });
+    } else if (colourScheme.addListener) {
+      colourScheme.addListener(function () {
+        render();
+      });
+    }
 
     el._audio = audio;
     sizeCanvas();
