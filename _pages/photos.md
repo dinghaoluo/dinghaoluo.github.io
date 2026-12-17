@@ -73,6 +73,7 @@ section_nav: true
                  data-map-local="{{ region.id }}"
                  aria-labelledby="photo-map-{{ region.id }}-title"
                  aria-hidden="true"
+                 inert
                  hidden>
           <p class="photo-map-card__title" id="photo-map-{{ region.id }}-title">{{ region.title }}</p>
           <div class="photo-map-plate" style="--map-aspect: {{ region.aspect | default: '1.7778' }};">

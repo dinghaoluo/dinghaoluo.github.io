@@ -17,6 +17,7 @@
     localMaps.forEach(function (map) {
       map.hidden = true;
       map.setAttribute('aria-hidden', 'true');
+      map.inert = true;
       map.classList.remove('is-open');
     });
     clusterPins.forEach(function (pin) {
@@ -33,6 +34,7 @@
       var isMatch = map.getAttribute('data-map-local') === cluster;
       map.hidden = !isMatch;
       map.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
+      map.inert = !isMatch;
       map.classList.toggle('is-open', isMatch);
       if (isMatch) opened = true;
     });
